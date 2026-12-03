@@ -10,7 +10,7 @@ export default defineConfig({
                 index:    resolve(__dirname, "index.html"),
                 login:    resolve(__dirname, "login.html"),
                 main:     resolve(__dirname, "main.html"),
-                schedule: resolve(__dirname, "ex.html"),
+                ex: resolve(__dirname, "ex.html"),
                 profile:  resolve(__dirname, "profile.html"),
                 progress: resolve(__dirname, "progress.html")
             }
