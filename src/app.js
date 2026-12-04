@@ -20,6 +20,7 @@ function sayHello() {
   // TODO: implement your logic here
 }
 document.addEventListener('DOMContentLoaded', sayHello);
+
 const myfile = document.getElementById("myfile");
 
 if (myfile) {
@@ -44,6 +45,5 @@ if (myfile) {
     }
   });
 }
-
 
 
