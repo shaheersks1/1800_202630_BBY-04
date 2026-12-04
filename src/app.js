@@ -20,26 +20,30 @@ function sayHello() {
   // TODO: implement your logic here
 }
 document.addEventListener('DOMContentLoaded', sayHello);
+const myfile = document.getElementById("myfile");
 
-const new_file = document.getElementById("myfile")
-new_file.addEventListener("change", (p) => {
-  const file = p.target.files[0];
-  if (file) {
-    Papa.parse(file, {
-      header: true, // Converts rows into objects using the first row as keys
-      skipEmptyLines: true,
-      complete: function (results) {
-        onAuthStateChanged(auth, (user) => {
-          updateDoc(doc(db, "users", user.uid), { file: results.data })
-          console.log("Parsed Data:", results.data);
-        })
-      },
-      error: function (error) {
-        console.error("Error parsing CSV:", error.message);
-      }
-    });
-  }
-})
+if (myfile) {
+  myfile.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        complete: function (results) {
+          onAuthStateChanged(auth, (user) => {
+            if (user) {
+              updateDoc(doc(db, "users", user.uid), { file: results.data });
+              console.log("Parsed Data:", results.data);
+            }
+          });
+        },
+        error: function (err) {
+          console.error("Error parsing CSV:", err.message);
+        }
+      });
+    }
+  });
+}
 
 
 
